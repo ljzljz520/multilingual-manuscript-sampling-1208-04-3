@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>翻译稿件多语抽查台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>翻译稿件多语抽查台</h1>
+    <p class="subtitle">九语种导入 · 可变分页宽度 · 以原稿为抽取单位 · 四核万轮回放标定</p>
+  </header>
+
+  <main>
+    <section class="panel" id="panel-import">
+      <h2>1 · 语料导入</h2>
+      <div class="row">
+        <label class="button">
+          导入语料 JSON
+          <input type="file" id="file-input" accept=".json,application/json" hidden />
+        </label>
+        <button id="btn-sample">载入示例语料（九语种）</button>
+        <span id="import-status" class="status">尚未导入语料</span>
+      </div>
+      <div id="lang-chips" class="chips"></div>
+    </section>
+
+    <section class="panel" id="panel-width">
+      <h2>2 · 分页宽度</h2>
+      <div class="row">
+        <input type="range" id="width-slider" min="24" max="120" step="4" value="80" />
+        <input type="number" id="width-input" min="8" max="200" value="80" />
+        <span>字符/行</span>
+        <span id="width-status" class="status"></span>
+      </div>
+      <table id="width-table" class="table">
+        <thead>
+          <tr><th>语种</th><th>稿件数</th><th>单行稿</th><th>当前页宽下总页数</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="panel-draw">
+      <h2>3 · 抽取原稿</h2>
+      <div class="row">
+        <label>语种 <select id="draw-lang"></select></label>
+        <label>名额 <input type="number" id="draw-k" value="10" min="1" /></label>
+        <button id="btn-draw">抽取</button>
+        <span class="hint">以原稿为单位：同一长稿的不同页不会重复占用名额</span>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="page-view" class="page-view hidden">
+        <div class="row">
+          <button id="btn-back">← 返回抽查卡</button>
+          <span id="page-meta" class="status"></span>
+        </div>
+        <pre id="page-lines"></pre>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-replay">
+      <h2>4 · 回放标定</h2>
+      <div class="row">
+        <button id="btn-replay">开始回放（每语种 10000 轮 · 4 核）</button>
+        <span id="replay-status" class="status"></span>
+      </div>
+      <table id="replay-table" class="table hidden">
+        <thead>
+          <tr>
+            <th>语种</th><th>每稿期望频次</th><th>标定区间（99.9%）</th>
+            <th>40 份单行稿命中范围</th><th>结论</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="row" id="lookup-row">
+        <label>稿号查询
+          <select id="lookup-lang"></select>
+          <input type="text" id="lookup-mid" placeholder="如 zh-0161" />
+        </label>
+        <button id="btn-lookup">按稿号打开</button>
+      </div>
+      <div id="lookup-result" class="lookup-result hidden"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

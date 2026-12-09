@@ -1,0 +1,13 @@
+{
+  "name": "multilingual-spotcheck-console",
+  "version": "1.0.0",
+  "description": "翻译稿件多语抽查台：九语种导入、可变分页宽度、按稿抽取、四核万轮回放标定",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
